@@ -13,7 +13,7 @@ export default function Example() {
 
     const { loading, callProductListApi, productList, total } = useListProductsApi();
 
-    const [page, setPage] = useState<"Counter" | "List Products">("Counter");
+    const [page, setPage] = useState<"Counter" | "List Products" | "Cadastro de Produtos">("Counter");
 
     const counterRef = useRef<CounterRef>(null);
 
@@ -51,7 +51,7 @@ export default function Example() {
                     <InputText onChange={changeTextHandler} />
                 </div>
             </div>
-        ) : (
+        ) : page === "List Products" ? (
             <div className="row g-4">
                 <ProductCreateForm onCreate={createProductHandler} />
                 <div className="col-12 col-lg-8">
@@ -68,13 +68,29 @@ export default function Example() {
                     }
                 </div>
             </div>
+        ) : (
+            <div className="row g-4 justify-content-center align-items-center min-vh-50">
+                <div className="col-12 text-center">
+                    <h3 className="mb-4">Acesso Rápido ao Cadastro de Produtos</h3>
+                    <p className="mb-4 text-muted">Clique no botão abaixo para acessar a página completa de cadastro de produtos</p>
+                    <button 
+                        className="btn btn-primary btn-lg"
+                        onClick={() => {
+                            window.location.href = "/products";
+                        }}
+                    >
+                        <i className="fa-solid fa-box me-2"></i>
+                        Ir para Cadastro de Produtos
+                    </button>
+                </div>
+            </div>
         );
 
 
     return (
         <div className="row g-4">
             <ul className="nav nav-tabs mb-4 justify-content-center">
-                {["Counter", "List Products"].map((item) => {
+                {["Counter", "List Products", "Cadastro de Produtos"].map((item) => {
                     const classList = ["nav-link"];
 
                     if (page === item) {

@@ -21,14 +21,27 @@ export default function Login() {
         event.preventDefault();
         setError(false);
 
-        const data = await loginApi(email, password);
+        console.log("Tentando fazer login com:", { email, password });
 
-        if ("error" in data) {
+        try {
+            const data = await loginApi(email, password);
+            console.log("Resposta da API:", data);
+
+            if ("error" in data) {
+                console.log("Erro no login:", data.error);
+                setError(true);
+                return;
+            }
+
+            // Login bem-sucedido - ir direto para página inicial
+            console.log("Login realizado com sucesso!");
+            
+            // Ir para a página inicial que sabemos que funciona
+            window.location.href = "/";
+        } catch (error) {
+            console.error("Erro no processo de login:", error);
             setError(true);
-            return;
         }
-
-        location.reload();
     };
 
     const changeEmailHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -52,20 +65,26 @@ export default function Login() {
                         <div className="mb-3">
                             <label htmlFor="email" className="form-label">E-mail</label>
                             <input
+                                id="email"
+                                name="email"
                                 onChange={changeEmailHandler}
                                 value={email}
                                 type="email"
                                 className="form-control"
+                                autoComplete="email"
                             />
                         </div>
 
                         <div className="mb-2">
                             <label htmlFor="password" className="form-label">Senha</label>
                             <input
+                                id="password"
+                                name="password"
                                 onChange={changePasswordHandler}
                                 value={password}
                                 type="password"
                                 className="form-control"
+                                autoComplete="current-password"
                             />
                         </div>
 

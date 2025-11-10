@@ -27,7 +27,7 @@ export const apiUser = (function () {
     router.delete('/:id', DeleteController);
 
     // Enviar imagem
-    router.post('/image', VerifyImage, UploadPhotoController);
+    router.post('/:id/image', VerifyImage, UploadPhotoController);
 
     return router;
 

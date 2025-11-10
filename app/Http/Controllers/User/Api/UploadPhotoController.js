@@ -3,7 +3,7 @@ import UserModel from "../../../../Models/UserModel.js";
 export default async function UploadPhotoController(request, response) {
 
     const arquivo = request.files.image;
-    const idUser = request.user.id;
+    const idUser = request.params.id;
 
     if (!idUser) {
         return response

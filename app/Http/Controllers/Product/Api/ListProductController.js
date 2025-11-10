@@ -1,4 +1,5 @@
 import ProductModel from "../../../../Models/ProductModel.js";
+import ProductImageModel from "../../../../Models/ProductImageModel.js";
 
 export default async function ListProductController(request, response) {
 
@@ -32,7 +33,12 @@ export default async function ListProductController(request, response) {
         const { rows, count } = await ProductModel.findAndCountAll({
             limit: limit + 1,
             offset: offset,
-            order: [[orderField, orderDirection]]
+            order: [[orderField, orderDirection]],
+            include: [{
+                association: 'images',
+                attributes: ['id', 'relative_path', 'display_order'],
+                required: false
+            }]
         });
 
         const hasMore = (rows.length > limit);

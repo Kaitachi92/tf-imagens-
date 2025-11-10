@@ -15,10 +15,18 @@ export type UserModel = {
     updated_at: Date;
 };
 
+export type ProductImageModel = {
+    id: number;
+    relative_path: string;
+    display_order: number;
+};
+
 export type ProductModel = {
     id: number;
     name: string;
     price_times_thousand: number;
+    image_url?: string | null;
+    images?: ProductImageModel[];
     created_at: Date;
     updated_at: Date;
 };
